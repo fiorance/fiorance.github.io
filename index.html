@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIORANCE — Fine Art Photography</title>
+  <meta
+    name="description"
+    content="FIORANCE — Không gian nhiếp ảnh mỹ thuật đề cao ánh sáng, độ vi tương phản, sự tĩnh lặng và bản in lưu trữ bảo tàng (Archival Fine Art Prints & COA)."
+  />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!--
+    GITHUB PAGES DEPLOYMENT NOTES:
+    1. Upload this file as `index.html` at the root of your GitHub repository (e.g., under account/org `fiorance`).
+    2. Enable GitHub Pages in Repository Settings -> Pages -> Deploy from a branch (`main` / `/ (root)`).
+    3. Add a `CNAME` file in the repository root containing only:
+         fiorance.com
+    4. Point DNS for `fiorance.com` (via Cloudflare or Registrar) to GitHub Pages and enable HTTPS.
+    5. Replacing artwork plates:
+       Each plate container has a subtle SVG/artistic placeholder (`data:image/svg+xml` or inline `<svg>`).
+       To use a real photograph, add an `<img src="assets/works/your-photo.jpg" alt="..." class="plate-img" />`
+       inside `.plate-frame` and hide or remove the placeholder `<svg>`.
+  -->
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & GALLERY SURFACE PALETTE
+       ===================================================================== */
+    :root {
+      --bg-gallery: #FAF9F6;       /* Warm alabaster / gallery paper */
+      --bg-surface: #F3F0EA;       /* Subtle warm stone tint */
+      --bg-elevated: #FFFFFF;      /* Crisp card / sheet highlight */
+      --bg-plate: #161615;         /* Deep charcoal plate framing */
+      --ink-primary: #181818;      /* Deep charcoal ink */
+      --ink-secondary: #5C5A55;    /* Muted stone / slate ink */
+      --ink-tertiary: #858179;     /* Quiet caption / meta ink */
+      --ink-on-dark: #F4F2EC;      /* Soft ivory on dark plate */
+      --ink-on-dark-muted: #A9A59B;
+      --border-hairline: #E6E3DC;  /* Fine gallery divider */
+      --border-strong: #CFCAC0;
+      --accent-earth: #6E5D4B;     /* Subtle European umber/bronze accent */
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-none: 0px;
+      --radius-subtle: 2px;
+
+      --container-max: 1160px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --transition-calm: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Optional Dark Gallery Mode (toggled calmly via button) */
+    body.dark-gallery {
+      --bg-gallery: #121211;
+      --bg-surface: #191917;
+      --bg-elevated: #1E1E1B;
+      --bg-plate: #0B0B0A;
+      --ink-primary: #F2EFE9;
+      --ink-secondary: #B4B0A6;
+      --ink-tertiary: #837F76;
+      --border-hairline: #272724;
+      --border-strong: #3A3934;
+      --accent-earth: #B8A38A;
+    }
+
+    /* =====================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ===================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg-gallery);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.9625rem;
+      line-height: 1.72;
+      transition: background-color var(--transition-calm), color var(--transition-calm);
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    :focus-visible {
+      outline: 1.5px solid var(--accent-earth);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+
+    .section-rule {
+      border: 0;
+      border-top: 1px solid var(--border-hairline);
+      margin: 0;
+    }
+
+    /* =====================================================================
+       3. MINIMALIST TOP HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg-gallery) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color var(--transition-calm), border-color var(--transition-calm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1.5rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .wordmark-sub {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      padding-block: 0.35rem;
+      position: relative;
+      transition: color var(--transition-calm);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-primary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform var(--transition-calm);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink-primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .mode-toggle {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-subtle);
+      padding: 0.42rem 0.72rem;
+      transition: border-color var(--transition-calm), color var(--transition-calm);
+    }
+
+    .mode-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-subtle);
+      align-items: center;
+    }
+
+    .mobile-menu-btn span {
+      width: 16px;
+      height: 1px;
+      background-color: var(--ink-primary);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* =====================================================================
+       4. HERO SHOWCASE
+       ===================================================================== */
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 7vw, 6rem);
+    }
+
+    .hero-top {
+      max-width: 780px;
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+
+    .hero-english-tag {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      color: var(--accent-earth);
+      margin-top: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .hero-plate-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: clamp(1rem, 2.5vw, 2rem);
+      transition: background-color var(--transition-calm), border-color var(--transition-calm);
+    }
+
+    .plate-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-plate);
+      overflow: hidden;
+    }
+
+    .plate-frame img.plate-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .plate-frame svg.plate-artwork {
+      width: 100%;
+      height: 100%;
+    }
+
+    .plate-slot-badge {
+      position: absolute;
+      bottom: 0.85rem;
+      right: 0.85rem;
+      background-color: rgba(18, 18, 17, 0.72);
+      color: var(--ink-on-dark-muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.28rem 0.6rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .plate-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.15rem;
+    }
+
+    .plate-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .plate-meta {
+      font-size: 0.82rem;
+      color: var(--ink-tertiary);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 0.15rem;
+      transition: border-color var(--transition-calm), color var(--transition-calm);
+    }
+
+    .text-link:hover {
+      color: var(--accent-earth);
+      border-color: var(--accent-earth);
+    }
+
+    /* =====================================================================
+       5. PHILOSOPHY / MANIFESTO SECTION
+       ===================================================================== */
+    .section-block {
+      padding-block: clamp(4rem, 7.5vw, 6.25rem);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      max-width: 680px;
+      margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.005em;
+    }
+
+    .section-intro {
+      color: var(--ink-secondary);
+      font-size: 0.9625rem;
+    }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+    }
+
+    .philosophy-item {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.35rem;
+    }
+
+    .philosophy-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--accent-earth);
+      margin-bottom: 0.45rem;
+    }
+
+    .philosophy-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.28;
+      margin-bottom: 0.7rem;
+    }
+
+    .philosophy-copy {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =====================================================================
+       6. SELECTED COLLECTIONS PREVIEW
+       ===================================================================== */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 2.8vw, 2.25rem);
+    }
+
+    .collection-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      transition: border-color var(--transition-calm), background-color var(--transition-calm);
+    }
+
+    .collection-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .collection-plate {
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-plate);
+      padding: 0.85rem;
+    }
+
+    .collection-plate .plate-frame {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .collection-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .collection-code {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin-bottom: 0.35rem;
+    }
+
+    .collection-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
+    }
+
+    .collection-desc {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .collection-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* =====================================================================
+       7. ARCHIVAL PRINT & COA STANDARD
+       ===================================================================== */
+    .archival-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .archival-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 2rem;
+    }
+
+    .archival-specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-earth);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .spec-detail {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =====================================================================
+       8. QUIET INQUIRY SECTION & MODAL
+       ===================================================================== */
+    .inquiry-band {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .inquiry-note {
+      font-size: 0.86rem;
+      color: var(--ink-tertiary);
+      margin-top: 1rem;
+    }
+
+    .inquiry-form {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-subtle);
+      padding: 0.68rem 0.8rem;
+      font-size: 0.9rem;
+      transition: border-color var(--transition-calm);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-earth);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--ink-primary);
+      color: var(--bg-gallery);
+      padding: 0.78rem 1.45rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--radius-subtle);
+      transition: opacity var(--transition-calm), transform var(--transition-calm);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 0.72rem 1.25rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius-subtle);
+      transition: border-color var(--transition-calm), background-color var(--transition-calm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
+      background-color: var(--bg-surface);
+    }
+
+    .form-feedback {
+      font-size: 0.86rem;
+      color: var(--accent-earth);
+      min-height: 1.2rem;
+    }
+
+    /* Modal Drawer for Quick Print Inquiry */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(14, 14, 13, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-gallery);
+      border: 1px solid var(--border-strong);
+      padding: clamp(1.5rem, 3.5vw, 2.25rem);
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: var(--ink-secondary);
+    }
+
+    .modal-close:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* =====================================================================
+       9. ECOSYSTEM FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: clamp(3rem, 5.5vw, 4.25rem) 2.25rem;
+      background-color: var(--bg-surface);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .footer-brand-desc {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-top: 0.75rem;
+      max-width: 38ch;
+    }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      transition: color var(--transition-calm);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* =====================================================================
+       10. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .philosophy-grid,
+      .collections-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .archival-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .inquiry-band,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background-color: var(--bg-gallery);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 0 var(--gutter);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+
+      .nav-links.is-open {
+        max-height: 320px;
+        padding-block: 0.85rem 1.25rem;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        padding-block: 0.65rem;
+        width: 100%;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .archival-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-toggle {
+        padding: 0.38rem 0.55rem;
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =====================================================================
+       1. MINIMALIST TOP HEADER
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="FIORANCE Fine Art Photography Home">
+        <span class="wordmark">FIORANCE</span>
+        <span class="wordmark-sub">Fine Art Photography</span>
+      </a>
+
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#archival">Archival Print</a></li>
+          <li><a href="#inquiries">Inquiries</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="mode-toggle"
+            id="themeToggle"
+            aria-pressed="false"
+            title="Chuyển đổi nền phòng trưng bày sáng / tối"
+          >
+            Dark Room
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="primaryNav"
+            aria-label="Mở hoặc đóng menu điều hướng"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SHOWCASE
+         ===================================================================== -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container">
+        <div class="hero-top">
+          <p class="eyebrow">fiorance.com · Archival Fine Art Gallery</p>
+          <p class="hero-english-tag">The Art of Evanescent Light</p>
+          <h1 class="hero-title" id="heroHeading">
+            Ánh sáng, độ vi tương phản và sự tĩnh lặng của thời gian
+          </h1>
+          <p class="hero-lead">
+            Mỗi khung hình tại FIORANCE được chọn lọc như một bản ghi chép trầm lắng về ánh sáng
+            tự nhiên, cấu trúc không gian và những khoảnh khắc phù du trước khi khép lại.
+          </p>
+        </div>
+
+        <!--
+          REPLACEMENT SLOT — HERO PHOTOGRAPH:
+          To insert a real fine-art photograph here:
+          1. Place your high-resolution web image (e.g., `plates/hero-horizon.jpg`) in your repo.
+          2. Uncomment the <img> below and set `style="display:none"` on the placeholder `<svg>`.
+        -->
+        <figure class="hero-plate-card">
+          <div class="plate-frame">
+            <!-- <img src="plates/hero-horizon.jpg" alt="Stillness Along the Dusk Tide" class="plate-img" /> -->
+            <svg
+              class="plate-artwork"
+              viewBox="0 0 1600 900"
+              role="img"
+              aria-label="Bức họa ánh sáng hoàng hôn bên đường chân trời tĩnh lặng"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <defs>
+                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#17191C" />
+                  <stop offset="48%" stop-color="#36312C" />
+                  <stop offset="72%" stop-color="#8C6D4F" />
+                  <stop offset="86%" stop-color="#C9A882" />
+                  <stop offset="100%" stop-color="#22201D" />
+                </linearGradient>
+                <radialGradient id="sunGlow" cx="56%" cy="66%" r="28%">
+                  <stop offset="0%" stop-color="#F2DEC0" stop-opacity="0.72" />
+                  <stop offset="45%" stop-color="#C89E72" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#17191C" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2B2723" />
+                  <stop offset="35%" stop-color="#191816" />
+                  <stop offset="100%" stop-color="#0D0D0C" />
+                </linearGradient>
+              </defs>
+
+              <rect width="1600" height="594" fill="url(#skyGrad)" />
+              <rect width="1600" height="594" fill="url(#sunGlow)" />
+
+              <!-- Subtle atmospheric horizon line -->
+              <line x1="0" y1="594" x2="1600" y2="594" stroke="#E5C9A6" stroke-opacity="0.35" stroke-width="1.5" />
+
+              <!-- Lower water & reflection plane -->
+              <rect y="594" width="1600" height="306" fill="url(#waterGrad)" />
+              <ellipse cx="896" cy="645" rx="220" ry="18" fill="#D8B68E" opacity="0.14" />
+              <line x1="740" y1="620" x2="1050" y2="620" stroke="#E8CCA8" stroke-opacity="0.22" stroke-width="1" />
+              <line x1="780" y1="646" x2="1010" y2="646" stroke="#E8CCA8" stroke-opacity="0.16" stroke-width="1" />
+              <line x1="820" y1="676" x2="970" y2="676" stroke="#E8CCA8" stroke-opacity="0.10" stroke-width="1" />
+
+              <!-- Quiet architectural / coastal silhouette -->
+              <path
+                d="M180 594 L180 556 L204 556 L204 532 L228 532 L228 556 L252 556 L252 594 Z"
+                fill="#11100F"
+              />
+            </svg>
+            <span class="plate-slot-badge">Placeholder Plate · Drop Photo Here</span>
+          </div>
+
+          <figcaption class="plate-caption">
+            <div>
+              <div class="plate-title">Plate I — Stillness Along the Dusk Tide</div>
+              <div class="plate-meta">
+                Limited Edition of 10 + 2 AP · Hahnemühle Photo Rag 308gsm · Pigment Archival
+              </div>
+            </div>
+            <button
+              type="button"
+              class="text-link open-inquiry-btn"
+              data-work="Plate I — Stillness Along the Dusk Tide"
+            >
+              Request Print Inquiry →
+            </button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- =====================================================================
+         3. MANIFESTO / PHILOSOPHY SECTION
+         ===================================================================== -->
+    <section class="section-block" id="philosophy" aria-labelledby="philosophyHeading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Artistic Philosophy</p>
+          <h2 class="section-heading" id="philosophyHeading">
+            Triết lý thị giác: giữ trọn độ chân thực của sắc độ và chiều sâu không gian
+          </h2>
+          <p class="section-intro">
+            FIORANCE không tìm kiếm sự phô trương thị giác nhất thời. Từng bức ảnh hướng tới sự
+            cân bằng giữa ánh sáng, bóng tối và nhịp thở tĩnh tại của khoảnh khắc.
+          </p>
+        </div>
+
+        <div class="philosophy-grid">
+          <article class="philosophy-item">
+            <p class="philosophy-num">01</p>
+            <h3 class="philosophy-title">Light &amp; Micro-contrast</h3>
+            <p class="philosophy-copy">
+              Không làm mịn giả tạo (zero artificial smoothing), giữ trọn vi tương phản tự nhiên,
+              kết cấu bề mặt và dải chuyển sắc mượt mà từ vùng tối sâu lắng đến vùng sáng dịu nhẹ.
+            </p>
+          </article>
+
+          <article class="philosophy-item">
+            <p class="philosophy-num">02</p>
+            <h3 class="philosophy-title">Stillness &amp; Atmosphere</h3>
+            <p class="philosophy-copy">
+              Ưu tiên những khoảnh khắc chuyển giao của ngày và đêm — nơi mặt nước, sương mờ,
+              bầu trời hay nhịp điệu kiến trúc mở ra một khoảng lặng đủ sâu để người xem dừng lại.
+            </p>
+          </article>
+
+          <article class="philosophy-item">
+            <p class="philosophy-num">03</p>
+            <h3 class="philosophy-title">Renaissance Proportion &amp; Longevity</h3>
+            <p class="philosophy-copy">
+              Lấy cảm hứng từ tinh thần cân bằng sáng – tối (chiaroscuro) và mỹ cảm Châu Âu,
+              kết hợp chuẩn mực chế tác bản in lưu trữ nhằm hướng tới giá trị bền bỉ qua nhiều năm.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- =====================================================================
+         4. SELECTED COLLECTIONS PREVIEW
+         ===================================================================== -->
+    <section class="section-block" id="collections" aria-labelledby="collectionsHeading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Selected Collections</p>
+          <h2 class="section-heading" id="collectionsHeading">
+            Ba mạch chủ đề sáng tác tiêu biểu
+          </h2>
+          <p class="section-intro">
+            Danh mục tác phẩm được tổ chức theo từng chuỗi chủ đề mạch lạc để bảo toàn mạch cảm
+            xúc và đặc trưng ánh sáng riêng của mỗi bộ sưu tập.
+          </p>
+        </div>
+
+        <div class="collections-grid">
+          <!-- Collection 01 -->
+          <article class="collection-card">
+            <!-- REPLACE SVG BELOW WITH REAL COLLECTION 01 PHOTOGRAPH -->
+            <div class="collection-plate">
+              <div class="plate-frame">
+                <svg class="plate-artwork" viewBox="0 0 800 600" role="img" aria-label="Bộ sưu tập 01 Light and Horizon">
+                  <defs>
+                    <linearGradient id="c1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#2A2723" />
+                      <stop offset="55%" stop-color="#8A6E50" />
+                      <stop offset="100%" stop-color="#D8C2A3" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="600" fill="url(#c1Grad)" />
+                  <line x1="0" y1="370" x2="800" y2="370" stroke="#F5E7D3" stroke-opacity="0.35" stroke-width="1.5" />
+                  <rect y="370" width="800" height="230" fill="#171614" opacity="0.72" />
+                </svg>
+              </div>
+            </div>
+            <div class="collection-body">
+              <div>
+                <p class="collection-code">01 · Light &amp; Horizon</p>
+                <h3 class="collection-name">Ánh sáng &amp; Đường chân trời</h3>
+                <p class="collection-desc">
+                  Khảo sát ánh sáng bình minh, hoàng hôn và những dải chuyển sắc tinh tế trên
+                  mặt biển, vùng ven bờ và không gian mở.
+                </p>
+              </div>
+              <div class="collection-footer">
+                <span>Archival Series</span>
+                <button
+                  type="button"
+                  class="text-link open-inquiry-btn"
+                  data-work="Collection 01 · Light & Horizon"
+                >
+                  Inquire →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Collection 02 -->
+          <article class="collection-card">
+            <!-- REPLACE SVG BELOW WITH REAL COLLECTION 02 PHOTOGRAPH -->
+            <div class="collection-plate">
+              <div class="plate-frame">
+                <svg class="plate-artwork" viewBox="0 0 800 600" role="img" aria-label="Bộ sưu tập 02 Nightfall and Deep Sky">
+                  <defs>
+                    <linearGradient id="c2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#0C0E12" />
+                      <stop offset="65%" stop-color="#1A2029" />
+                      <stop offset="100%" stop-color="#2D2924" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="600" fill="url(#c2Grad)" />
+                  <circle cx="210" cy="145" r="1.6" fill="#EFECE6" opacity="0.75" />
+                  <circle cx="480" cy="110" r="1.3" fill="#EFECE6" opacity="0.6" />
+                  <circle cx="620" cy="210" r="2" fill="#E6D5B8" opacity="0.7" />
+                  <circle cx="340" cy="240" r="1.2" fill="#EFECE6" opacity="0.45" />
+                  <circle cx="550" cy="165" r="1.4" fill="#EFECE6" opacity="0.55" />
+                  <path d="M0 450 Q400 415 800 465 L800 600 L0 600 Z" fill="#090908" />
+                </svg>
+              </div>
+            </div>
+            <div class="collection-body">
+              <div>
+                <p class="collection-code">02 · Nightfall &amp; Deep Sky</p>
+                <h3 class="collection-name">Màn đêm &amp; Bầu trời sâu</h3>
+                <p class="collection-desc">
+                  Ghi lại độ sâu của bầu trời đêm, những vì sao tĩnh tại và các vùng sáng tối
+                  tương phản cao đòi hỏi sự kiên nhẫn và kiểm soát sắc độ chặt chẽ.
+                </p>
+              </div>
+              <div class="collection-footer">
+                <span>Archival Series</span>
+                <button
+                  type="button"
+                  class="text-link open-inquiry-btn"
+                  data-work="Collection 02 · Nightfall & Deep Sky"
+                >
+                  Inquire →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Collection 03 -->
+          <article class="collection-card">
+            <!-- REPLACE SVG BELOW WITH REAL COLLECTION 03 PHOTOGRAPH -->
+            <div class="collection-plate">
+              <div class="plate-frame">
+                <svg class="plate-artwork" viewBox="0 0 800 600" role="img" aria-label="Bộ sưu tập 03 Form and Architecture">
+                  <defs>
+                    <linearGradient id="c3Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#22211F" />
+                      <stop offset="50%" stop-color="#4A453E" />
+                      <stop offset="100%" stop-color="#1C1B19" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="600" fill="url(#c3Grad)" />
+                  <rect x="170" y="120" width="120" height="360" fill="#131211" opacity="0.85" />
+                  <rect x="335" y="180" width="180" height="300" fill="#6E5D4B" opacity="0.32" />
+                  <line x1="170" y1="480" x2="630" y2="480" stroke="#D8C2A3" stroke-opacity="0.28" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+            <div class="collection-body">
+              <div>
+                <p class="collection-code">03 · Form &amp; Architecture</p>
+                <h3 class="collection-name">Hình khối &amp; Kiến trúc</h3>
+                <p class="collection-desc">
+                  Tập trung vào hình học, nhịp điệu đường nét, bóng đổ và sự giao thoa giữa
+                  công trình kiến trúc với ánh sáng tự nhiên theo từng thời điểm.
+                </p>
+              </div>
+              <div class="collection-footer">
+                <span>Archival Series</span>
+                <button
+                  type="button"
+                  class="text-link open-inquiry-btn"
+                  data-work="Collection 03 · Form & Architecture"
+                >
+                  Inquire →
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- =====================================================================
+         5. ARCHIVAL PRINT & COA STANDARD
+         ===================================================================== -->
+    <section class="section-block" id="archival" aria-labelledby="archivalHeading">
+      <div class="container">
+        <div class="archival-box">
+          <div class="archival-top">
+            <div style="max-width: 600px;">
+              <p class="eyebrow">Archival Print &amp; Authenticity</p>
+              <h2 class="section-heading" id="archivalHeading" style="margin-top: 0.45rem;">
+                Quy chuẩn chế tác bản in lưu trữ &amp; chứng nhận COA
+              </h2>
+            </div>
+            <button
+              type="button"
+              class="btn-secondary open-inquiry-btn"
+              data-work="Archival Print & COA Specification"
+            >
+              Hỏi thông tin bản in
+            </button>
+          </div>
+
+          <div class="archival-specs">
+            <div class="spec-item">
+              <span class="spec-label">Fine Art Paper</span>
+              <h3 class="spec-value">100% Cotton Rag</h3>
+              <p class="spec-detail">
+                Hahnemühle Photo Rag hoặc Canson Rag Photographique, không chất tẩy trắng quang
+                học (OBA-free), bề mặt mịn đằm và dải chuyển sắc sâu.
+              </p>
+            </div>
+
+            <div class="spec-item">
+              <span class="spec-label">Pigment Inks</span>
+              <h3 class="spec-value">Museum Archival</h3>
+              <p class="spec-detail">
+                Hệ mực pigment chuyên dụng kháng tia UV, hướng tới độ bền màu lưu trữ lâu dài
+                trong điều kiện trưng bày tiêu chuẩn.
+              </p>
+            </div>
+
+            <div class="spec-item">
+              <span class="spec-label">Edition Control</span>
+              <h3 class="spec-value">Limited Editions</h3>
+              <p class="spec-detail">
+                Phát hành theo số lượng giới hạn có kiểm soát (ví dụ: 10 bản in + 2 Artist Proofs)
+                để bảo toàn tính nguyên bản của từng tác phẩm.
+              </p>
+            </div>
+
+            <div class="spec-item">
+              <span class="spec-label">Provenance</span>
+              <h3 class="spec-value">Signed COA</h3>
+              <p class="spec-detail">
+                Mỗi bản in chính thức đi kèm Certificate of Authenticity ghi rõ thông tin tác phẩm,
+                số thứ tự edition, chất liệu và chữ ký xác nhận.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- =====================================================================
+         6. QUIET INQUIRY SECTION
+         ===================================================================== -->
+    <section class="section-block" id="inquiries" aria-labelledby="inquiriesHeading">
+      <div class="container inquiry-band">
+        <div>
+          <p class="eyebrow">Print &amp; Collection Inquiries</p>
+          <h2 class="section-heading" id="inquiriesHeading" style="margin-top: 0.45rem; margin-bottom: 1rem;">
+            Trao đổi về bản in mỹ thuật &amp; trưng bày
+          </h2>
+          <p style="color: var(--ink-secondary); max-width: 52ch;">
+            Nếu bạn quan tâm đến kích thước bản in, lựa chọn giấy cotton archival, khung lề bảo
+            quản hoặc các tác phẩm thuộc danh mục sắp phát hành trên <strong>fiorance.com</strong>,
+            hãy gửi lời nhắn trực tiếp tại đây.
+          </p>
+          <p class="inquiry-note">
+            Phản hồi được thực hiện trực tiếp theo từng yêu cầu sưu tầm hoặc hợp tác trưng bày.
+          </p>
+        </div>
+
+        <form class="inquiry-form" id="inlineInquiryForm" novalidate>
+          <div class="field-group">
+            <label for="inqName">Họ và tên / Tên tổ chức</label>
+            <input id="inqName" name="name" type="text" placeholder="Ví dụ: Minh Anh" required />
+          </div>
+
+          <div class="field-group">
+            <label for="inqEmail">Email liên hệ</label>
+            <input id="inqEmail" name="email" type="email" placeholder="name@example.com" required />
+          </div>
+
+          <div class="field-group">
+            <label for="inqTopic">Tác phẩm hoặc chủ đề quan tâm</label>
+            <select id="inqTopic" name="topic">
+              <option value="Plate I — Stillness Along the Dusk Tide">Plate I — Stillness Along the Dusk Tide</option>
+              <option value="01 · Light & Horizon">01 · Light &amp; Horizon</option>
+              <option value="02 · Nightfall & Deep Sky">02 · Nightfall &amp; Deep Sky</option>
+              <option value="03 · Form & Architecture">03 · Form &amp; Architecture</option>
+              <option value="Custom Print & Framing Inquiry">Custom Print &amp; Framing Inquiry</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="inqMessage">Lời nhắn</label>
+            <textarea
+              id="inqMessage"
+              name="message"
+              rows="3"
+              placeholder="Chia sẻ thêm về kích thước mong muốn, không gian trưng bày hoặc câu hỏi của bạn..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Gửi yêu cầu trao đổi</button>
+          <p class="form-feedback" id="inlineFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. ECOSYSTEM FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="wordmark" style="font-size: 1.35rem;">FIORANCE</span>
+          <p class="footer-brand-desc">
+            Không gian trưng bày nhiếp ảnh mỹ thuật trên <strong>fiorance.com</strong>, kết nối
+            cùng hub cá nhân <strong>fiorae.com</strong> và các kênh chia sẻ quá trình sáng tác.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Master Hub &amp; Channel</p>
+          <ul class="footer-links">
+            <li><a href="https://fiorae.com" target="_blank" rel="noopener noreferrer">fiorae.com (Master Hub)</a></li>
+            <li><a href="https://www.youtube.com/@fiorae" target="_blank" rel="noopener noreferrer">YouTube · @fiorae</a></li>
+            <li><a href="https://fiorance.com" target="_blank" rel="noopener noreferrer">fiorance.com (Fine Art)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Matching Handles · fiorance</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/fiorance" target="_blank" rel="noopener noreferrer">GitHub · @fiorance</a></li>
+            <li><a href="https://www.behance.net/fiorance" target="_blank" rel="noopener noreferrer">Behance · @fiorance</a></li>
+            <li><a href="https://500px.com/fiorance" target="_blank" rel="noopener noreferrer">500px · @fiorance</a></li>
+            <li><a href="https://vimeo.com/fiorance" target="_blank" rel="noopener noreferrer">Vimeo · @fiorance</a></li>
+            <li><a href="https://www.flickr.com/photos/fiorance" target="_blank" rel="noopener noreferrer">Flickr · @fiorance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> FIORANCE. All rights reserved. Archival Fine Art &amp; COA standards apply.</span>
+        <span>Crafted for calm exhibition on GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. QUICK PRINT INQUIRY MODAL
+       ===================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="inquiryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Print Inquiry</p>
+          <h2 class="serif" id="modalTitle" style="font-size: 1.55rem; font-weight: 500; margin-top: 0.2rem;">
+            Yêu cầu thông tin bản in
+          </h2>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Đóng cửa sổ">
+          ×
+        </button>
+      </div>
+
+      <form id="modalInquiryForm" style="display: grid; gap: 1rem;" novalidate>
+        <div class="field-group">
+          <label for="modalWork">Tác phẩm / Bộ sưu tập</label>
+          <input id="modalWork" name="work" type="text" readonly style="background-color: var(--bg-surface);" />
+        </div>
+
+        <div class="field-group">
+          <label for="modalName">Họ và tên</label>
+          <input id="modalName" name="name" type="text" placeholder="Tên của bạn" required />
+        </div>
+
+        <div class="field-group">
+          <label for="modalEmail">Email</label>
+          <input id="modalEmail" name="email" type="email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="field-group">
+          <label for="modalNotes">Kích thước hoặc câu hỏi</label>
+          <textarea
+            id="modalNotes"
+            name="notes"
+            rows="3"
+            placeholder="Ví dụ: Hỏi thông số bản in, giấy Hahnemühle Photo Rag và chứng nhận COA..."
+            required
+          ></textarea>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.35rem;">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Đóng</button>
+          <button type="submit" class="btn-primary">Gửi yêu cầu</button>
+        </div>
+
+        <p class="form-feedback" id="modalFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. MINIMAL VANILLA JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Dynamic copyright year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      }
+
+      // Mobile navigation drawer toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const primaryNav = document.getElementById('primaryNav');
+
+      if (mobileMenuBtn && primaryNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = primaryNav.classList.toggle('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        primaryNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            primaryNav.classList.remove('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Quiet gallery light/dark mode toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = window.localStorage ? localStorage.getItem('fiorance_gallery_theme') : null;
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle('dark-gallery', isDark);
+        if (themeToggle) {
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          themeToggle.textContent = isDark ? 'Ivory Room' : 'Dark Room';
+        }
+      }
+
+      if (savedTheme === 'dark') {
+        applyTheme(true);
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const nextDark = !document.body.classList.contains('dark-gallery');
+          applyTheme(nextDark);
+          try {
+            localStorage.setItem('fiorance_gallery_theme', nextDark ? 'dark' : 'light');
+          } catch (_) {
+            // Ignore storage restrictions in restricted contexts
+          }
+        });
+      }
+
+      // Inquiry modal logic
+      const modal = document.getElementById('inquiryModal');
+      const modalWorkInput = document.getElementById('modalWork');
+      const modalFeedback = document.getElementById('modalFeedback');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const modalForm = document.getElementById('modalInquiryForm');
+      let lastFocusedElement = null;
+
+      function openModal(workTitle) {
+        if (!modal) return;
+        lastFocusedElement = document.activeElement;
+        if (modalWorkInput) {
+          modalWorkInput.value = workTitle || 'FIORANCE Fine Art Print Inquiry';
+        }
+        if (modalFeedback) {
+          modalFeedback.textContent = '';
+        }
+        modal.classList.add('is-open');
+        const nameField = document.getElementById('modalName');
+        if (nameField) nameField.focus();
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll('.open-inquiry-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-work'));
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+      if (modal) {
+        modal.addEventListener('click', function (event) {
+          if (event.target === modal) {
+            closeModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      // Lightweight client-side form confirmation (ready to connect to Formspree / Web3Forms / email)
+      function handleFormSubmit(form, feedbackEl, successMessage) {
+        if (!form || !feedbackEl) return;
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const nameVal = form.querySelector('[name="name"]')?.value.trim() || '';
+          const emailVal = form.querySelector('[name="email"]')?.value.trim() || '';
+
+          if (!nameVal || !emailVal || !emailVal.includes('@')) {
+            feedbackEl.textContent = 'Vui lòng nhập tên và địa chỉ email hợp lệ.';
+            return;
+          }
+
+          feedbackEl.textContent = successMessage;
+          form.reset();
+        });
+      }
+
+      handleFormSubmit(
+        document.getElementById('inlineInquiryForm'),
+        document.getElementById('inlineFeedback'),
+        'Lời nhắn đã được ghi nhận trên giao diện trưng bày. Bạn có thể kết nối endpoint biểu mẫu hoặc liên hệ trực tiếp qua hệ thống FIORANCE.'
+      );
+
+      handleFormSubmit(
+        modalForm,
+        modalFeedback,
+        'Yêu cầu thông tin bản in đã được ghi nhận. Cảm ơn bạn đã quan tâm đến FIORANCE.'
+      );
+    })();
+  </script>
+</body>
+</html>
